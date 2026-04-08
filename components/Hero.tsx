@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { ArrowDown } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 const images = [
   "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?q=80&w=2500&auto=format&fit=crop",
@@ -80,17 +81,23 @@ const Hero: React.FC = () => {
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-12 z-10"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1, duration: 0.8 }}
+        className="absolute bottom-12 z-10 flex flex-col sm:flex-row items-center gap-4"
       >
+        <Link
+          to="/shop"
+          className="group flex items-center gap-2 bg-luxury-50 text-stone-900 px-7 py-3 text-xs uppercase tracking-widest font-medium hover:bg-white transition-colors duration-300"
+        >
+          View Our Products
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+        </Link>
         <a
           href="#services"
-          className="group flex flex-col items-center gap-3 text-stone-300 hover:text-white transition-colors duration-500 cursor-pointer"
+          className="text-xs uppercase tracking-widest text-stone-300 hover:text-white transition-colors duration-300 border-b border-stone-500 hover:border-white pb-0.5"
         >
-          <span className="text-xs uppercase tracking-widest font-medium">View Our Work</span>
-          <ArrowDown className="w-5 h-5 animate-bounce group-hover:stroke-2" strokeWidth={1} />
+          Explore Services
         </a>
       </motion.div>
     </section>

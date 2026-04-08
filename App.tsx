@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import Lenis from 'lenis';
 import Home from './components/Home';
 import ServicePage from './components/ServicePage';
+import Shop from './components/Shop';
+import ProductDetailPage from './components/ProductDetailPage';
 import { SERVICES } from './constants';
 
 // ScrollToTop component to handle scroll reset on route change
@@ -53,6 +55,8 @@ function App() {
       <div className="antialiased text-stone-900 bg-luxury-50 selection:bg-stone-800 selection:text-luxury-50">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/shop/product/:productId" element={<ProductDetailPage />} />
           {SERVICES.map((service, index) => (
             service.path && (
               <Route
