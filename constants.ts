@@ -1,7 +1,8 @@
 import { Service, PortfolioItem, Testimonial } from './types';
 
 export const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
+  { label: 'Products', href: '#services' },
+  { label: 'Shop', href: '/shop' },
   { label: 'Portfolio', href: '#portfolio' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },

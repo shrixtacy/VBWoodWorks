@@ -59,7 +59,21 @@ const Navbar: React.FC = () => {
 
         <div className="hidden md:flex space-x-8 items-center">
           {NAV_LINKS.map((link) => {
-            if (link.label === 'Services') {
+            if (link.label === 'Shop') {
+              return (
+                <Link
+                  key={link.label}
+                  to="/shop"
+                  className={`text-sm tracking-widest uppercase transition-all duration-300 font-medium px-4 py-1.5 border ${scrolled || !isHome
+                    ? 'bg-stone-900 text-luxury-50 border-stone-900 hover:bg-stone-700'
+                    : 'bg-luxury-50 text-stone-900 border-luxury-50 hover:bg-white'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            }
+            if (link.label === 'Products') {
               return (
                 <div
                   key={link.label}
@@ -146,7 +160,19 @@ const Navbar: React.FC = () => {
             {/* Menu Items */}
             <div className="flex flex-col items-center justify-start pt-32 min-h-full gap-8 pb-12">
               {NAV_LINKS.map((link, index) => {
-                if (link.label === 'Services') {
+                if (link.label === 'Shop') {
+                  return (
+                    <Link
+                      key={link.label}
+                      to="/shop"
+                      onClick={handleLinkClick}
+                      className="text-3xl font-serif text-stone-50 hover:text-luxury-50 transition-colors duration-300"
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                }
+                if (link.label === 'Products') {
                   return (
                     <div key={link.label} className="flex flex-col items-center gap-4">
                       <a
